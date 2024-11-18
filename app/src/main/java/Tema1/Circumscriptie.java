@@ -23,7 +23,7 @@ public class Circumscriptie {
     }
     void adaugaVotant(Votant vnt) {
         if(gasesteVotant(vnt.cnp) != null) {
-            System.out.println("EROARE: Votantul " + vnt.nume + " are deja același CNP");
+            System.out.println("EROARE: Votantul " + vnt.nume + " are deja acelasi CNP");
             return;
         }
         if(vnt.cnp.length() != 13) {
@@ -31,20 +31,20 @@ public class Circumscriptie {
             return;
         }
         if(vnt.varsta < 18) {
-            System.out.println("EROARE: Vârstă invalidă");
+            System.out.println("EROARE: Varsta invalida");
             return;
         }
         votanti.add(vnt);
-        System.out.println("S-a adăugat votantul " + vnt.nume);
+        System.out.println("S-a adaugat votantul " + vnt.nume);
     }
     void printareVotanti() {
         if(votanti.isEmpty()) {
-            System.out.println("GOL: Nu sunt votanți în " + this.nume);
+            System.out.println("GOL: Nu sunt votanti in " + this.nume);
             return;
         }
         ArrayList<Votant> copy = (ArrayList<Votant>) votanti.clone();
         Collections.sort(copy);
-        System.out.println("Votanții din " + this.nume + ":");
+        System.out.println("Votantii din " + this.nume + ":");
         for(Votant votant : votanti) {
             System.out.println(votant.nume + " " + votant.cnp + " " + votant.varsta);
         }

@@ -23,14 +23,14 @@ public class Analiza {
         String cnp = circumscriptie.statistici.get(0).cnpCandidat;
         int voturimax = circumscriptie.statistici.get(0).nrVoturiCircumCandidat;
         int procvoturicndd = (int)(((double)voturimax/voturicircum)*100);
-        System.out.println("În " + circumscriptie.nume + " au fost " + voturicircum + " voturi din " +
-                voturialg + ". Adică " + procvoturicircum + "%. Cele mai multe voturi au " +
-                "fost strânse de " + cnp + " " + nume + ". Acestea constituie " + procvoturicndd + "% din " +
-                "voturile circumscripției.");
+        System.out.println("In " + circumscriptie.nume + " au fost " + voturicircum + " voturi din " +
+                voturialg + ". Adica " + procvoturicircum + "%. Cele mai multe voturi au " +
+                "fost stranse de " + cnp + " " + nume + ". Acestea constituie " + procvoturicndd + "% din " +
+                "voturile circumscriptiei.");
     }
     void analizaAlegere() {
         int voturialg = alegere.nrTotalVoturi();
-        System.out.println("În România au fost " + voturialg + " voturi.");
+        System.out.println("In Romania au fost " + voturialg + " voturi.");
         LinkedHashSet<String> aux = new LinkedHashSet<>();
 
         // eliminam duplicatele cu un LinkedHashSet
@@ -65,9 +65,9 @@ public class Analiza {
             int nrVoturiRegiune = reg.insumareVoturi();
             int procCandMax = (int)(((double)max/nrVoturiRegiune)*100);
             int procRegiune = (int)(((double)nrVoturiRegiune/voturialg)*100);
-            System.out.println("În " + reg.nume + " au fost " + nrVoturiRegiune +
-                    " voturi din " + voturialg + ". Adică " + procRegiune +"%. Cele mai " +
-                    "multe voturi au fost strânse de " + candidatminune.cnp + " " + candidatminune.nume +
+            System.out.println("In " + reg.nume + " au fost " + nrVoturiRegiune +
+                    " voturi din " + voturialg + ". Adica " + procRegiune +"%. Cele mai " +
+                    "multe voturi au fost stranse de " + candidatminune.cnp + " " + candidatminune.nume +
                     ". Acestea constituie " + procCandMax + "% din voturile regiunii.");
         }
     }

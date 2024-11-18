@@ -36,11 +36,11 @@ public class Alegeri {
             return;
         }
         if(gasesteCircumscriptie(c.nume) != null) {
-            System.out.println("EROARE: Deja există o circumscripție cu numele " + c.nume);
+            System.out.println("EROARE: Deja exista o circumscriptie cu numele " + c.nume);
             return;
         }
         circumscriptii.add(c);
-        System.out.println("S-a adăugat circumscripția " + c.nume);
+        System.out.println("S-a adaugat circumscriptia " + c.nume);
     }
     Circumscriptie gasesteCircumscriptie(String nume) {
         for(Circumscriptie circum : circumscriptii) {
@@ -51,7 +51,7 @@ public class Alegeri {
     }
     void adaugaCandidat(Candidat cndd) {
         if(this.gasesteCandidat(cndd.cnp) != null) {
-            System.out.println("EROARE: Candidatul " + cndd.nume + " are deja același CNP");
+            System.out.println("EROARE: Candidatul " + cndd.nume + " are deja acelasi CNP");
             return;
         }
         if(cndd.cnp.length() != 13) {
@@ -59,11 +59,11 @@ public class Alegeri {
             return;
         }
         if(cndd.varsta < 35) {
-            System.out.println("EROARE: Vârstă invalidă");
+            System.out.println("EROARE: Varsta invalida");
             return;
         }
         candidati.add(cndd);
-        System.out.println("S-a adăugat candidatul " + cndd.nume);
+        System.out.println("S-a adaugat candidatul " + cndd.nume);
     }
     void adaugaVotantgbl(Votant vnt) {
         glb_votanti.add(vnt);
@@ -81,12 +81,12 @@ public class Alegeri {
     }
     void printareCandidati() {
         if(candidati.isEmpty()) {
-            System.out.println("GOL: Nu sunt candidați");
+            System.out.println("GOL: Nu sunt candidati");
             return;
         }
         ArrayList<Candidat> copy = (ArrayList<Candidat>) candidati.clone();
         Collections.sort(copy);
-        System.out.println("Candidații:");
+        System.out.println("Candidatii:");
         for(Candidat candidat : copy) {
             System.out.println(candidat.nume + " " + candidat.cnp + " " + candidat.varsta);
         }
@@ -123,7 +123,7 @@ public class Alegeri {
         }
     }
     void afisareRaportVotur() {
-        System.out.println("Raport voturi România:");
+        System.out.println("Raport voturi Romania:");
         for(StatisticiAlegere status : statistici) {
             System.out.println(status.numeCandidat + " " + status.cnpCandidat + " - " + status.nrVoturiAlegereCandidat);
         }

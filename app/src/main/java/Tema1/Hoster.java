@@ -14,7 +14,7 @@ public class Hoster {
         if(!alegeri.isEmpty()) {
             for(Alegeri alr : alegeri) {
                 if(alr.id.equals(id)) {
-                    System.out.println("EROARE: Deja există alegeri cu id " + alr.id);
+                    System.out.println("EROARE: Deja exista alegeri cu id " + alr.id);
                     return;
                 }
             }
@@ -26,7 +26,7 @@ public class Hoster {
         for(Alegeri alr : alegeri) {
             if(id.equals(alr.id)) {
                 if(alr.started) {
-                    System.out.println("EROARE: Alegerile deja au început");
+                    System.out.println("EROARE: Alegerile deja au inceput");
                     return;
                 }
                 System.out.println("Au pornit alegerile " + alr.nume);
@@ -34,7 +34,7 @@ public class Hoster {
                 return;
             }
         }
-        System.out.println("EROARE: Nu există alegeri cu acest id");
+        System.out.println("EROARE: Nu exista alegeri cu acest id");
     }
     // metoda care returneaza alegerea cu un id specificat
     Alegeri gasesteAlegere(String id) {
@@ -47,7 +47,7 @@ public class Hoster {
     void adaugareCircumscriptie(Circumscriptie c, String id_alegere) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         alegere.adaugaCircumscriptie(c);
@@ -55,7 +55,7 @@ public class Hoster {
     void elminareCircumscriptie(String id_alegere, String nume_circ) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.started) {
@@ -65,16 +65,16 @@ public class Hoster {
         Circumscriptie circ = alegere.gasesteCircumscriptie(nume_circ);
 
         if(circ == null) {
-            System.out.println("EROARE: Nu există o circumscripție cu numele " + nume_circ);
+            System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
         alegere.circumscriptii.remove(circ);
-        System.out.println("S-a șters circumscripția " + circ.nume);
+        System.out.println("S-a sters circumscriptia " + circ.nume);
     }
     void adaugaCandidat(String id_alegere, Candidat cndd) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.started) {
@@ -86,7 +86,7 @@ public class Hoster {
     void eliminareCandidat(String id_alegere, String cnp) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.started) {
@@ -96,17 +96,17 @@ public class Hoster {
         Candidat cndd = alegere.gasesteCandidat(cnp);
 
         if(cndd == null) {
-            System.out.println("EROARE: Nu există un candidat cu CNP-ul " + cnp);
+            System.out.println("EROARE: Nu exista un candidat cu CNP-ul " + cnp);
             return;
         }
         // avand in vedere ca voturie apartin clasei candidat (atributele din vot sunt private), se sterg automat
         alegere.candidati.remove(cndd);
-        System.out.println("S-a șters candidatul " + cndd.nume);
+        System.out.println("S-a sters candidatul " + cndd.nume);
     }
     void adaugareVotant(String id_alegere, String nume_circ, Votant votant) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.started) {
@@ -115,7 +115,7 @@ public class Hoster {
         }
         Circumscriptie circ = alegere.gasesteCircumscriptie(nume_circ);
         if(circ == null) {
-            System.out.println("EROARE: Nu există o circumscripție cu numele " + nume_circ);
+            System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
         circ.adaugaVotant(votant);
@@ -124,11 +124,11 @@ public class Hoster {
     void afisareCandidatiptralg(String id_alegere) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!(alegere.started || alegere.finished)) {
-            System.out.println("EROARE: Înca nu au început alegerile");
+            System.out.println("EROARE: Inca nu au inceput alegerile");
             return;
         }
         alegere.printareCandidati();
@@ -136,16 +136,16 @@ public class Hoster {
     void afisareVotanti(String id_alegere, String nume_circ) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!(alegere.started || alegere.finished)) {
-            System.out.println("EROARE: Înca nu au Început alegerile");
+            System.out.println("EROARE: Inca nu au inceput alegerile");
             return;
         }
         Circumscriptie circ = alegere.gasesteCircumscriptie(nume_circ);
         if(circ == null) {
-            System.out.println("EROARE: Nu există o circumscripție cu numele " + nume_circ);
+            System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
         circ.printareVotanti();
@@ -153,7 +153,7 @@ public class Hoster {
     void setareVot(String id_alegere, String nume_circ, String cnpVnt, String cnpCndd) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.started) {
@@ -162,18 +162,18 @@ public class Hoster {
         }
         Candidat cndd = alegere.gasesteCandidat(cnpCndd);
         if(cndd == null) {
-            System.out.println("EROARE: Nu există un candidat cu CNP-ul " + cnpCndd);
+            System.out.println("EROARE: Nu exista un candidat cu CNP-ul " + cnpCndd);
             return;
         }
 
         if(alegere.gasesteVotantPestetot(cnpVnt) == null) {
-            System.out.println("EROARE: Nu există un votant cu CNP-ul " + cnpVnt);
+            System.out.println("EROARE: Nu exista un votant cu CNP-ul " + cnpVnt);
             return;
         }
 
         Circumscriptie circ = alegere.gasesteCircumscriptie(nume_circ);
         if(circ == null) {
-            System.out.println("EROARE: Nu există o circumscripție cu numele " + nume_circ);
+            System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
 
@@ -182,14 +182,14 @@ public class Hoster {
         // face parte, se considera frauda
         Votant votant = circ.gasesteVotant(cnpVnt);
         if(votant == null) {
-            System.out.println("FRAUDĂ: Votantul cu CNP-ul " + cnpVnt + " a încercat să " +
-                    "comită o fraudă. Votul a fost anulat");
+            System.out.println("FRAUDA: Votantul cu CNP-ul " + cnpVnt + " a incercat sa " +
+                    "comita o frauda. Votul a fost anulat");
             alegere.adaugaInFrauda(alegere.gasesteVotantPestetot(cnpVnt), circ);
             return;
         }
         if(votant.votulmeu != null) {
-            System.out.println("FRAUDĂ: Votantul cu CNP-ul " + cnpVnt + " a încercat să " +
-                    "comită o fraudă. Votul a fost anulat");
+            System.out.println("FRAUDA: Votantul cu CNP-ul " + cnpVnt + " a incercat sa " +
+                    "comita o frauda. Votul a fost anulat");
             alegere.adaugaInFrauda(votant, circ);
             return;
         }
@@ -199,7 +199,7 @@ public class Hoster {
     void oprireAlegere(String id_alegere) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.started) {
@@ -212,16 +212,16 @@ public class Hoster {
     void afisareCandidati(String id_alegere, String nume_circ) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.finished) {
-            System.out.println("EROARE: Înca nu s-a terminat votarea");
+            System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
         Circumscriptie circ = alegere.gasesteCircumscriptie(nume_circ);
         if(circ == null) {
-            System.out.println("EROARE: Nu există o circumscripție cu numele " + nume_circ);
+            System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
         int check = 0;  //check -> verificam daca cel putin un votant a votat in circumstanta resp (votul e null)
@@ -232,7 +232,7 @@ public class Hoster {
             }
         }
         if(check == 0) {
-            System.out.println("GOL: Lumea nu își exercită dreptul de vot în " +
+            System.out.println("GOL: Lumea nu isi exercita dreptul de vot in " +
                     nume_circ);
             return;
         }
@@ -242,11 +242,11 @@ public class Hoster {
     void afisareCandidati(String id_alegere) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.finished) {
-            System.out.println("EROARE: Înca nu s-a terminat votarea");
+            System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
         int check = 0;   // check-> verificam daca cel putin un votant a votat in Romania
@@ -257,7 +257,7 @@ public class Hoster {
             }
         }
         if(check == 0) {
-            System.out.println("GOL: Lumea nu își exercită dreptul de vot în România");
+            System.out.println("GOL: Lumea nu isi exercita dreptul de vot in Romania");
             return;
         }
         alegere.creareRaport();
@@ -266,16 +266,16 @@ public class Hoster {
     void analizaCircumscriptie(String id_alegere, String nume_circ) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if(alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if(!alegere.finished) {
-            System.out.println("EROARE: Înca nu s-a terminat votarea");
+            System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
         Circumscriptie circ = alegere.gasesteCircumscriptie(nume_circ);
         if(circ == null) {
-            System.out.println("EROARE: Nu există o circumscripție cu numele " + nume_circ);
+            System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
         int check = 0;
@@ -286,7 +286,7 @@ public class Hoster {
             }
         }
         if(check == 0) {
-            System.out.println("GOL: Lumea nu își exercită dreptul de vot în " +
+            System.out.println("GOL: Lumea nu isi exercita dreptul de vot in " +
                     nume_circ);
             return;
         }
@@ -299,11 +299,11 @@ public class Hoster {
     void analizaAlegere(String id_alegere) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if (alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if (!alegere.finished) {
-            System.out.println("EROARE: Înca nu s-a terminat votarea");
+            System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
         int check = 0;
@@ -314,7 +314,7 @@ public class Hoster {
             }
         }
         if(check == 0) {
-            System.out.println("GOL: Lumea nu își exercită dreptul de vot în România");
+            System.out.println("GOL: Lumea nu isi exercita dreptul de vot in Romania");
             return;
         }
         alegere.creareRaport();
@@ -324,11 +324,11 @@ public class Hoster {
     void aflareFraude(String id_alegere) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if (alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
         if (!alegere.finished) {
-            System.out.println("EROARE: Înca nu s-a terminat votarea");
+            System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
         alegere.afisareFraude();
@@ -336,10 +336,10 @@ public class Hoster {
     void stergereAlegere(String id_alegere) {
         Alegeri alegere = this.gasesteAlegere(id_alegere);
         if (alegere == null) {
-            System.out.println("EROARE: Nu există alegeri cu acest id");
+            System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        System.out.println("S-au șters alegerile " + alegere.nume);
+        System.out.println("S-au sters alegerile " + alegere.nume);
         alegeri.remove(alegere);
     }
     void afisareAlegeri() {

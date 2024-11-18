@@ -11,14 +11,14 @@ public class Frauda {
     }
     void afisareFraude() {
         if(vinovati.isEmpty()) {
-            System.out.println("GOL: Românii sunt cinstiți");
+            System.out.println("GOL: Romanii sunt cinstiti");
             return;
         }
         System.out.println("Fraude comise:");
         List<Votant> chei = new ArrayList<>(vinovati.keySet());
         Collections.reverse(chei);
         for(Votant votant : chei) {
-            System.out.println("În " + vinovati.get(votant).nume + ": " + votant.cnp + " " + votant.nume);
+            System.out.println("In " + vinovati.get(votant).nume + ": " + votant.cnp + " " + votant.nume);
         }
     }
 }

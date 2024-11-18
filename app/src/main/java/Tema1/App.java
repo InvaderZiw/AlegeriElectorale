@@ -86,6 +86,10 @@ public class App {
                 String input_inde = "" + info.subSequence(index2 + 1, index3);
                 boolean input_indemn = false;
                 input_indemn = input_inde.equals("da");
+
+                // sunt invers, da inseamna ca da, este neindemandatic si nu inseaman ca nu, nu este neindemanatic
+                // asa ca am negat inputul de adevar
+                input_indemn = !input_indemn;
                 String input_nume = "" + info.subSequence(index3 + 1, info.length());
                 Votant votant = new Votant(input_nume, input_cnp, input_varsta, input_indemn);
                 gazda.adaugareVotant(input_id_alr, input_nume_crmst, votant);

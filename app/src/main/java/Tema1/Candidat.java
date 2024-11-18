@@ -6,13 +6,17 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class Candidat extends Persoana {
-    private ArrayList<Vot> voturi = new ArrayList<>();
-    public Candidat() {}
+    private final ArrayList<Vot> voturi = new ArrayList<>();
+
+    public Candidat() {
+    }
+
     public Candidat(String nume, String cnp, int varsta) {
         super(nume, cnp, varsta);
     }
+
     void adaugaVotptrcndd(Vot vot) {
-        if(!vot.getCandidatulpref().nume.equals(this.nume))
+        if (!vot.getCandidatulpref().nume.equals(this.nume))
             return;
         voturi.add(vot);
     }

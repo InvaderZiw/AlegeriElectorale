@@ -1,14 +1,14 @@
 package Tema1;
 
 public class Vot {
-    private Candidat candidatulpref;
-    private Votant cineavotat;
+    private final Candidat candidatulpref;
     boolean validarevot;
-    public Vot(Votant cineavotat, Candidat candidatulpref) {
+
+    public Vot(boolean validarevot, Candidat candidatulpref) {
         this.candidatulpref = candidatulpref;
-        this.cineavotat = cineavotat;
-        this.validarevot = cineavotat.indemn;  // Votant prost => vot invalid
+        this.validarevot = validarevot;  // Votant prost => vot invalid
     }
+
     Candidat getCandidatulpref() {
         return this.candidatulpref;
     }

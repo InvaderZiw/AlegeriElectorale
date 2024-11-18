@@ -176,7 +176,6 @@ public class Hoster {
             System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
-
         // Am verificat mai sus daca votantul se afla in ArrayListul de circumscriptii
         // daca acesta exista, daca nu se gaseste in Arraylist ul din circumscriptia din care
         // face parte, se considera frauda

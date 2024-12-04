@@ -1,20 +1,35 @@
 package Tema1;
 
 public class Votant extends Persoana {
-    boolean indemn;
-    Vot votulmeu;
+    private boolean indemn;
+    private Vot votulmeu = null;
 
     public Votant() {
     }
 
     public Votant(String nume, String cnp, int varsta, boolean indemn) {
-        super(nume, cnp, varsta);
-        this.indemn = indemn;
-        this.votulmeu = null;
+        super.setNume(nume);
+        super.setCnp(cnp);
+        super.setVarsta(varsta);
+        this.setIndemn(indemn);
     }
 
-    void setVot(Candidat cnd) {
-        votulmeu = new Vot(indemn, cnd);
-        cnd.adaugaVotptrcndd(this.votulmeu);
+    //gettere si settere pentru incapsulare
+    Vot getVotulmeu() {
+        return this.votulmeu;
+    }
+
+    void setVotulmeu(Vot votulmeu) {
+        this.votulmeu = votulmeu;
+    }
+
+    void setIndemn(boolean indemn) {
+        this.indemn = indemn;
+    }
+
+    // metode ce adauga vot pentru un anumit candidat la alegere
+    void DepuneVot(Candidat cnd) {
+        this.setVotulmeu(new Vot(indemn, cnd));
+        cnd.adaugaVotptrcndd(this.getVotulmeu());
     }
 }

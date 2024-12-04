@@ -25,5 +25,4 @@ public class Vot {
     void setValidarevot(boolean validarevot) {
         this.validarevot = validarevot;
     }
-
 }

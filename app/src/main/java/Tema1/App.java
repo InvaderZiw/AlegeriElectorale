@@ -5,10 +5,6 @@ import org.checkerframework.checker.units.qual.A;
 import javax.swing.plaf.IconUIResource;
 import java.io.*;
 import java.util.*;
-import java.util.stream.Collectors;
-import java.text.*;
-
-import static java.lang.System.exit;
 
 public class App {
     private final Scanner scanner;
@@ -18,8 +14,6 @@ public class App {
     }
 
     public void run() {
-        // Implementați aici cerințele din enunț
-        // Pentru citirea datelor de la tastatura se folosește câmpul scanner.
         Hoster gazda = new Hoster();
         while (true) {
             int comanda = scanner.nextInt();
@@ -31,12 +25,14 @@ public class App {
                 gazda.creareAlegere(input_id_alr, input_nume_alr);
             }
             if (comanda == 1) {
-                String pornireAlegere = scanner.nextLine();
-                gazda.pornireAlegere(pornireAlegere);
+                String info = scanner.nextLine();
+                String input_id_alr = info;
+                gazda.pornireAlegere(input_id_alr);
             }
             if (comanda == 2) {
                 String info = scanner.nextLine();
                 String input_id_alr = "" + info.subSequence(0, 2);
+
                 // indexul celui de al doilea spatiu din info
                 int index = info.indexOf(' ', 4);
                 String input_nume_crmst = "" + info.subSequence(3, index);
@@ -47,12 +43,13 @@ public class App {
             if (comanda == 3) {
                 String info = scanner.nextLine();
                 String input_id_alegere = "" + info.subSequence(0, 2);
-                String nume_circums = "" + info.subSequence(3, info.length());
-                gazda.elminareCircumscriptie(input_id_alegere, nume_circums);
+                String input_nume_crmst = "" + info.subSequence(3, info.length());
+                gazda.elminareCircumscriptie(input_id_alegere, input_nume_crmst);
             }
             if (comanda == 4) {
                 String info = scanner.nextLine();
                 String input_id_alr = "" + info.subSequence(0, 2);
+
                 // indexul celui de al doilea spatiu din info
                 int index = info.indexOf(' ', 4);
                 String input_cnp = "" + info.subSequence(3, index);
@@ -97,7 +94,8 @@ public class App {
                 gazda.adaugareVotant(input_id_alr, input_nume_crmst, votant);
             }
             if (comanda == 7) {
-                String input_id_alr = scanner.next();
+                String info = scanner.nextLine();
+                String input_id_alr = info;
                 gazda.afisareCandidatiptralg(input_id_alr);
             }
             if (comanda == 8) {

@@ -3,26 +3,66 @@ package Tema1;
 import org.checkerframework.checker.units.qual.A;
 
 import java.awt.image.AreaAveragingScaleFilter;
+
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashSet;
 
 public class Alegeri {
-    String id;
-    String nume;
-    boolean started = false;
-    boolean finished = false;
-    Frauda frauda;
-    ArrayList<Circumscriptie> circumscriptii = new ArrayList<>();
-    ArrayList<Candidat> candidati = new ArrayList<>();
-    ArrayList<Votant> glb_votanti = new ArrayList<>(); // votantii din toate circumscriptiile
-    ArrayList<StatisticiAlegere> statistici = new ArrayList<>();
+    private String id;
+    private String nume;
+    private boolean started = false;
+    private boolean finished = false;
+    private Frauda frauda;
+    private final ArrayList<Circumscriptie> circumscriptii = new ArrayList<>();
+    private final ArrayList<Candidat> candidati = new ArrayList<>();
+    private final ArrayList<Votant> glb_votanti = new ArrayList<>(); // votantii din toate circumscriptiile
+    private final ArrayList<StatisticiAlegere> statistici = new ArrayList<>();
 
     public Alegeri(String id, String nume) {
+        this.setId(id);
+        this.setNume(nume);
+        this.setFrauda(new Frauda());
+    }
+
+    //gettere si settere pentru incapsulare(prima data sunt geterele si dupa seterele)
+    String getId() {
+        return this.id;
+    }
+
+    String getNume() {
+        return this.nume;
+    }
+
+    boolean getStarted() {
+        return this.started;
+    }
+
+    boolean getFinished() {
+        return this.finished;
+    }
+
+    ArrayList<Circumscriptie> getCircumscriptii() {
+        return this.circumscriptii;
+    }
+
+    ArrayList<Candidat> getCandidati() {
+        return this.candidati;
+    }
+
+    ArrayList<Votant> getGlb_votanti() {
+        return this.glb_votanti;
+    }
+
+    void setId(String id) {
         this.id = id;
+    }
+
+    void setNume(String nume) {
         this.nume = nume;
-        frauda = new Frauda();
+    }
+
+    void setFrauda(Frauda frauda) {
+        this.frauda = frauda;
     }
 
     void pornesteAlegerile() {
@@ -40,37 +80,37 @@ public class Alegeri {
             System.out.println("EROARE: Nu este perioada de votare");
             return;
         }
-        if (gasesteCircumscriptie(c.nume) != null) {
-            System.out.println("EROARE: Deja exista o circumscriptie cu numele " + c.nume);
+        if (gasesteCircumscriptie(c.getNume()) != null) {
+            System.out.println("EROARE: Deja exista o circumscriptie cu numele " + c.getNume());
             return;
         }
         circumscriptii.add(c);
-        System.out.println("S-a adaugat circumscriptia " + c.nume);
+        System.out.println("S-a adaugat circumscriptia " + c.getNume());
     }
 
     Circumscriptie gasesteCircumscriptie(String nume) {
         for (Circumscriptie circum : circumscriptii) {
-            if (circum.nume.equals(nume))
+            if (circum.getNume().equals(nume))
                 return circum;
         }
         return null;
     }
 
     void adaugaCandidat(Candidat cndd) {
-        if (this.gasesteCandidat(cndd.cnp) != null) {
-            System.out.println("EROARE: Candidatul " + cndd.nume + " are deja acelasi CNP");
+        if (this.gasesteCandidat(cndd.getCnp()) != null) {
+            System.out.println("EROARE: Candidatul " + cndd.getNume() + " are deja acelasi CNP");
             return;
         }
-        if (cndd.cnp.length() != 13) {
+        if (cndd.getCnp().length() != 13) {
             System.out.println("EROARE: CNP invalid");
             return;
         }
-        if (cndd.varsta < 35) {
+        if (cndd.getVarsta() < 35) {
             System.out.println("EROARE: Varsta invalida");
             return;
         }
         candidati.add(cndd);
-        System.out.println("S-a adaugat candidatul " + cndd.nume);
+        System.out.println("S-a adaugat candidatul " + cndd.getNume());
     }
 
     void adaugaVotantgbl(Votant vnt) {
@@ -79,7 +119,7 @@ public class Alegeri {
 
     Candidat gasesteCandidat(String cnp) {
         for (Candidat cndd : candidati) {
-            if (cndd.cnp.equals(cnp)) {
+            if (cndd.getCnp().equals(cnp)) {
                 return cndd;
             }
         }
@@ -99,13 +139,13 @@ public class Alegeri {
         Collections.sort(copy);
         System.out.println("Candidatii:");
         for (Candidat candidat : copy) {
-            System.out.println(candidat.nume + " " + candidat.cnp + " " + candidat.varsta);
+            System.out.println(candidat.getNume() + " " + candidat.getCnp() + " " + candidat.getVarsta());
         }
     }
 
     Votant gasesteVotantPestetot(String cnpvnt) {
         for (Votant votant : glb_votanti) {
-            if (cnpvnt.equals(votant.cnp))
+            if (cnpvnt.equals(votant.getCnp()))
                 return votant;
         }
         return null;
@@ -115,23 +155,21 @@ public class Alegeri {
         for (Candidat candidat : candidati) {
             int nrVoturi = 0;
             for (Votant votant : glb_votanti) {
-                if (candidat.nume.equals(votant.votulmeu.getCandidatulpref().nume)
-                        && votant.votulmeu.validarevot)
+                if (candidat.getNume().equals(votant.getVotulmeu().getCandidatulpref().getNume())
+                        && votant.getVotulmeu().getValidarevot())
                     nrVoturi++;
             }
-            statistici.add(new StatisticiAlegere(candidat.nume, candidat.cnp, nrVoturi));
+            statistici.add(new StatisticiAlegere(candidat.getNume(), candidat.getCnp(), nrVoturi));
         }
         Collections.sort(statistici);
     }
 
     void elminareDuplicateRaport() {
-        if (statistici == null)
-            return;
         for (int i = 0; i < statistici.size(); i++) {
             for (int j = i + 1; j < statistici.size(); j++) {
-                if (statistici.get(j).numeCandidat.equals(statistici.get(i).numeCandidat) &&
-                        statistici.get(j).cnpCandidat.equals(statistici.get(i).cnpCandidat) &&
-                        statistici.get(j).nrVoturiAlegereCandidat == statistici.get(i).nrVoturiAlegereCandidat)
+                if (statistici.get(j).getNumeCandidat().equals(statistici.get(i).getNumeCandidat()) &&
+                        statistici.get(j).getCnpCandidat().equals(statistici.get(i).getCnpCandidat()) &&
+                        statistici.get(j).getNrVoturiAlegereCandidat() == statistici.get(i).getNrVoturiAlegereCandidat())
                     statistici.remove(j);
             }
         }
@@ -140,14 +178,14 @@ public class Alegeri {
     void afisareRaportVotur() {
         System.out.println("Raport voturi Romania:");
         for (StatisticiAlegere status : statistici) {
-            System.out.println(status.numeCandidat + " " + status.cnpCandidat + " - " + status.nrVoturiAlegereCandidat);
+            System.out.println(status.getNumeCandidat() + " " + status.getCnpCandidat() + " - " + status.getNrVoturiAlegereCandidat());
         }
     }
 
     int nrTotalVoturi() {
         int nrVoturipeTara = 0;
         for (StatisticiAlegere status : statistici) {
-            nrVoturipeTara += status.nrVoturiAlegereCandidat;
+            nrVoturipeTara += status.getNrVoturiAlegereCandidat();
         }
         return nrVoturipeTara;
     }

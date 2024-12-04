@@ -1,6 +1,5 @@
 package Tema1;
 
-import java.sql.SQLOutput;
 import java.util.ArrayList;
 
 /*
@@ -8,7 +7,7 @@ import java.util.ArrayList;
  */
 
 public class Hoster {
-    ArrayList<Alegeri> alegeri = new ArrayList<>();
+    private final ArrayList<Alegeri> alegeri = new ArrayList<>();
 
     public Hoster() {
     }
@@ -16,8 +15,8 @@ public class Hoster {
     void creareAlegere(String id, String nume) {
         if (!alegeri.isEmpty()) {
             for (Alegeri alr : alegeri) {
-                if (alr.id.equals(id)) {
-                    System.out.println("EROARE: Deja exista alegeri cu id " + alr.id);
+                if (alr.getId().equals(id)) {
+                    System.out.println("EROARE: Deja exista alegeri cu id " + alr.getId());
                     return;
                 }
             }
@@ -28,12 +27,12 @@ public class Hoster {
 
     void pornireAlegere(String id) {
         for (Alegeri alr : alegeri) {
-            if (id.equals(alr.id)) {
-                if (alr.started) {
+            if (id.equals(alr.getId())) {
+                if (alr.getStarted()) {
                     System.out.println("EROARE: Alegerile deja au inceput");
                     return;
                 }
-                System.out.println("Au pornit alegerile " + alr.nume);
+                System.out.println("Au pornit alegerile " + alr.getNume());
                 alr.pornesteAlegerile();
                 return;
             }
@@ -44,7 +43,7 @@ public class Hoster {
     // metoda care returneaza alegerea cu un id specificat
     Alegeri gasesteAlegere(String id) {
         for (Alegeri alr : alegeri) {
-            if (alr.id.equals(id))
+            if (alr.getId().equals(id))
                 return alr;
         }
         return null;
@@ -65,7 +64,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.started) {
+        if (!alegere.getStarted()) {
             System.out.println("EROARE: Nu este perioada de votare");
             return;
         }
@@ -75,8 +74,8 @@ public class Hoster {
             System.out.println("EROARE: Nu exista o circumscriptie cu numele " + nume_circ);
             return;
         }
-        alegere.circumscriptii.remove(circ);
-        System.out.println("S-a sters circumscriptia " + circ.nume);
+        alegere.getCircumscriptii().remove(circ);
+        System.out.println("S-a sters circumscriptia " + circ.getNume());
     }
 
     void adaugaCandidat(String id_alegere, Candidat cndd) {
@@ -85,7 +84,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.started) {
+        if (!alegere.getStarted()) {
             System.out.println("EROARE: Nu este perioada de votare");
             return;
         }
@@ -98,7 +97,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.started) {
+        if (!alegere.getStarted()) {
             System.out.println("EROARE: Nu este perioada de votare");
             return;
         }
@@ -109,8 +108,8 @@ public class Hoster {
             return;
         }
         // avand in vedere ca voturie apartin clasei candidat (atributele din vot sunt private), se sterg automat
-        alegere.candidati.remove(cndd);
-        System.out.println("S-a sters candidatul " + cndd.nume);
+        alegere.getCandidati().remove(cndd);
+        System.out.println("S-a sters candidatul " + cndd.getNume());
     }
 
     void adaugareVotant(String id_alegere, String nume_circ, Votant votant) {
@@ -119,7 +118,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.started) {
+        if (!alegere.getStarted()) {
             System.out.println("EROARE: Nu este perioada de votare");
             return;
         }
@@ -138,7 +137,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!(alegere.started || alegere.finished)) {
+        if (!(alegere.getStarted() || alegere.getFinished())) {
             System.out.println("EROARE: Inca nu au inceput alegerile");
             return;
         }
@@ -151,7 +150,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!(alegere.started || alegere.finished)) {
+        if (!(alegere.getStarted() || alegere.getFinished())) {
             System.out.println("EROARE: Inca nu au inceput alegerile");
             return;
         }
@@ -169,7 +168,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.started) {
+        if (!alegere.getStarted()) {
             System.out.println("EROARE: Nu este perioada de votare");
             return;
         }
@@ -199,14 +198,14 @@ public class Hoster {
             alegere.adaugaInFrauda(alegere.gasesteVotantPestetot(cnpVnt), circ);
             return;
         }
-        if (votant.votulmeu != null) {
+        if (votant.getVotulmeu() != null) {
             System.out.println("FRAUDA: Votantul cu CNP-ul " + cnpVnt + " a incercat sa " +
                     "comita o frauda. Votul a fost anulat");
             alegere.adaugaInFrauda(votant, circ);
             return;
         }
-        votant.setVot(cndd);
-        System.out.println(votant.nume + " a votat pentru " + cndd.nume);
+        votant.DepuneVot(cndd);
+        System.out.println(votant.getNume() + " a votat pentru " + cndd.getNume());
     }
 
     void oprireAlegere(String id_alegere) {
@@ -215,12 +214,12 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.started) {
+        if (!alegere.getStarted()) {
             System.out.println("EROARE: Nu este perioada de votare");
             return;
         }
         alegere.terminaAlegerile();
-        System.out.println("S-au terminat alegerile " + alegere.nume);
+        System.out.println("S-au terminat alegerile " + alegere.getNume());
     }
 
     void afisareCandidati(String id_alegere, String nume_circ) {
@@ -229,7 +228,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.finished) {
+        if (!alegere.getFinished()) {
             System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
@@ -239,8 +238,8 @@ public class Hoster {
             return;
         }
         int check = 0;  //check -> verificam daca cel putin un votant a votat in circumstanta resp (votul e null)
-        for (Votant votant : circ.votanti) {
-            if (votant.votulmeu != null) {
+        for (Votant votant : circ.getVotanti()) {
+            if (votant.getVotulmeu() != null) {
                 check = 1;
                 break;
             }
@@ -260,13 +259,13 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.finished) {
+        if (!alegere.getFinished()) {
             System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
         int check = 0;   // check-> verificam daca cel putin un votant a votat in Romania
-        for (Votant votant : alegere.glb_votanti) {
-            if (votant.votulmeu != null) {
+        for (Votant votant : alegere.getGlb_votanti()) {
+            if (votant.getVotulmeu() != null) {
                 check = 1;
                 break;
             }
@@ -285,7 +284,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.finished) {
+        if (!alegere.getFinished()) {
             System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
@@ -295,8 +294,8 @@ public class Hoster {
             return;
         }
         int check = 0;
-        for (Votant votant : circ.votanti) {
-            if (votant.votulmeu != null) {
+        for (Votant votant : circ.getVotanti()) {
+            if (votant.getVotulmeu() != null) {
                 check = 1;
                 break;
             }
@@ -319,13 +318,13 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.finished) {
+        if (!alegere.getFinished()) {
             System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
         int check = 0;
-        for (Votant votant : alegere.glb_votanti) {
-            if (votant.votulmeu != null) {
+        for (Votant votant : alegere.getGlb_votanti()) {
+            if (votant.getVotulmeu() != null) {
                 check = 1;
                 break;
             }
@@ -345,7 +344,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        if (!alegere.finished) {
+        if (!alegere.getFinished()) {
             System.out.println("EROARE: Inca nu s-a terminat votarea");
             return;
         }
@@ -358,7 +357,7 @@ public class Hoster {
             System.out.println("EROARE: Nu exista alegeri cu acest id");
             return;
         }
-        System.out.println("S-au sters alegerile " + alegere.nume);
+        System.out.println("S-au sters alegerile " + alegere.getNume());
         alegeri.remove(alegere);
     }
 
@@ -369,7 +368,7 @@ public class Hoster {
         }
         System.out.println("Alegeri:");
         for (Alegeri alegere : alegeri) {
-            System.out.println(alegere.id + " " + alegere.nume);
+            System.out.println(alegere.getId() + " " + alegere.getNume());
         }
     }
 }
